@@ -1,0 +1,43 @@
+{
+ "universe": "U30",
+ "status": "선택",
+ "hold_checks": {
+  "IS Sharpe ≤ 0": false,
+  "하위 구간 2개 이상 Sharpe < 0": false,
+  "하나 빼기 선택 변경 비율 > 50%": false
+ },
+ "cand_id": "U30_71",
+ "params": {
+  "LEAD": 20,
+  "EXIT_OFF": -2,
+  "CAP": 0.35,
+  "ANN": "base",
+  "rule_spring": "C_s1",
+  "rule_summer": "C_u3",
+  "SHARE_TH": 50,
+  "weight": "mcap",
+  "cap_mode": "redistribute"
+ },
+ "IS": {
+  "sharpe_50bp": 0.5917215471034816,
+  "select_score": 0.47181164876457987,
+  "n_events": 19,
+  "sub_sharpe": {
+   "2010-2013": -0.05190571238329692,
+   "2014-2017": 0.7592453913134879,
+   "2018-2022": 0.7634661420938889
+  },
+  "loo_change_ratio": 0.3157894736842105,
+  "loo_min_sharpe": 0.47633188750845096
+ },
+ "record_only_80bp_selection": {
+  "cand_id": "U30_71",
+  "params": {
+   "LEAD": 20,
+   "EXIT_OFF": -2,
+   "CAP": 0.35,
+   "ANN": "base"
+  }
+ },
+ "label": "IS 재추정 후 역사적 OOS 재검증"
+}

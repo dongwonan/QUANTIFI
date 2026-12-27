@@ -1,0 +1,43 @@
+{
+ "strategy": "03 MSCI Korea Standard 신규 편입",
+ "spec": "spec/03_MSCI.md v4 + 00_공통규칙.md v3 + 00_공통규칙_수정_20261126.md",
+ "frozen_version": "v1",
+ "created_at_kst": "2026-11-26T02:13:33+09:00",
+ "selection": {
+  "strategy": "03_MSCI_Korea_Standard_additions",
+  "spec": "spec/03_MSCI.md v4",
+  "cand_id": 2,
+  "params": {
+   "ENTRY": "D0",
+   "EXIT": "R",
+   "CAP": "50%",
+   "cap_mode": "redistribute"
+  },
+  "status": "selected",
+  "hold_checks": {
+   "is_sharpe_le_0": false,
+   "subperiods_negative": 1,
+   "subperiods_ge2_negative": false,
+   "loo_change_rate": 0.13333333333333333,
+   "loo_change_gt_50pct": false
+  },
+  "note": "status=selection_hold이면 OOS는 참고값만"
+ },
+ "is_input_manifest_sha256": "6079a78e8d2468eaf140b4bf4c3ba5a4d100fe17be7d743215328e10d3505d23",
+ "files": {
+  "MANIFEST_is_input.json": "6079a78e8d2468eaf140b4bf4c3ba5a4d100fe17be7d743215328e10d3505d23",
+  "audit.json": "b64b20a2b789220702793ae5a8091d5e6ff8ae27d4051751e9b3d42ddaa1823d",
+  "config.json": "0c5c1729ea4aba876a390db13cc2fb6462791bdba7df0b1f39601fa636bfb300",
+  "is_results.csv": "91b2143676903cf55c99a89d18afb6cf260c096cbd8ba94dc16824998844c6aa",
+  "loo_reviews.csv": "0a0c19bd118afe101c0e419e6e2cbffdb542e61d05e171bf5e1c31026c035da7",
+  "manifest_check.json": "3f96df0f2f99fda3336808f18c8639bcd4fbdf3c738791fb2a5f54c8db1c5dc7",
+  "registered_candidates.csv": "137f9a5365901863c89dbe405c93cb3f7558047644b4d1c83508319f336bce22",
+  "registration.json": "c06399e3a5995e525e085855d5fcc0257428460ee4b8b644518de734857d5b51",
+  "run_oos.py": "06ed75737db88fd91ad98a1061ca2bf3bd7e0fb4dd7a85cc397ddb5f12f3fa6f",
+  "score_maps.csv": "7f1d3a51588447404ed807cf0ade3ba27b542ce52b887f12776e2e188991122d",
+  "selected_params.json": "5e5edfffd3125cb4ebd5588360abcea45769743182621db00aab6640bfab1523",
+  "selection.json": "5e8a45466aa2c916856f26b74fd0a0900ee61f396528c130c85a2f9045637698",
+  "sensitivity.csv": "14b40aef689673103fd5cf528ac93f7116443b0f562f07a4049185e188cd532c"
+ },
+ "note": "이 파일 생성 전 2023년 이후 수익률 계산 없음. 수정 시 frozen_v2/"
+}

@@ -1,0 +1,12 @@
+{
+ "cand_id": 81,
+ "status": "선택 보류(하나 빼기 선택 변경 비율 8/9 > 50%) — OOS는 참고값으로만 실행",
+ "params": {
+  "METHOD": "pearson",
+  "LOOKBACK": 63,
+  "QUANT": 5,
+  "WEIGHT": "equal",
+  "ENTRY_SHIFT": 0,
+  "EXIT_SHIFT": -3
+ }
+}
