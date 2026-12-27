@@ -2,8 +2,14 @@
 data/*
 !data/README.md
 
-# 분석 스크립트 중간 산출물
+# 키움 API 키 파일 — 절대 올리지 않음
+*.env
+.env*
+
+# 분석 중간 산출물
+research/cons/
 research/*.pkl
+out/
 
 # Python / OS
 __pycache__/

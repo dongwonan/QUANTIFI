@@ -1,28 +1,22 @@
 # 데이터
 
-원본 데이터는 용량(최대 약 113MB)과 데이터 제공처 라이선스 때문에 저장소에 포함하지 않았습니다.
-아래 파일을 이 폴더(`data/`)에 같은 이름으로 넣으면 스크립트가 그대로 실행됩니다.
+원본 데이터는 용량과 데이터 제공처(DataGuide, KRX) 라이선스 때문에 저장소에 포함하지 않았습니다.
+스크립트는 `QUANTIFI_ROOT` 환경변수(기본 `../data/team_project`)나 `--root` 인자로 아래 구조의 폴더를 읽습니다.
 
-## 메인 스크립트(`rd_me_MST_전략.py`)용
+```
+team_project/
+├── rdme_pkg/                          # v1 코드와 데이터
+│   ├── rd_me_MST_전략.py              # v1 전략 (https://github.com/seossu/rd-me-cluster-momentum)
+│   ├── rd_me_MST_전략_중위값.py        # v1 함수를 불러와 데이터 경로를 연결하는 어댑터 (팀 패키지)
+│   └── data/                          # v1 data/README.md의 파일들 + 수정주가·시가총액·거래대금
+├── data_2010_20261124/                # DataGuide 확장 (수정주가, 시가총액, 거래대금; ~2026-11-03)
+│   ├── 수정주가(현금배당포함).csv
+│   ├── 시가총액(백만원)(일간, 1999~).csv
+│   └── 코스피코스닥_거래대금.csv
+└── backtests/repro_20261201/
+    └── krx_daily_20260831_20261130.csv   # KRX 일별 (date, code, name, market, close, mktcap, trdval, shares)
+```
 
-| 파일 | 내용 |
-|---|---|
-| `2012_2026_일별_코스피코스닥_시가총액_거래대금_비영업일제외.csv` | 일별 시가총액 (백만원), 종목명 열 |
-| `60일거래대금.csv` | 일별 거래대금 (원), 종목명 열 |
-| `수정주가(현금배당포함).csv` | 일별 배당 포함 수정주가 |
-| `수정주가(현금배당포함)2010.csv` | 2010년 이전 구간 보완용 수정주가 |
-| `rnd_merged.parquet` | DART 사업보고서 연구개발비 (`ticker, fy, rnd_won, ratio, rcept_dt, name`) |
-| `재무제표.csv` | 매출액. R&D 파싱값 검증(F1)에 사용 |
-| `universe_codes.csv` | 종목코드(`code6`) ↔ 종목명(`name`) |
+2026-12 이후 구간은 `src/kiwoom_fetch_daily.py`로 받은 키움 일봉(`part_*.csv`: date, code, close, trdval_mil)을 `--kiwoom-dir`로 넘겨 이어 붙입니다.
 
-## 분석 스크립트(`research/`)용 — `data/extra/`
-
-| 파일 | 내용 |
-|---|---|
-| `factors.csv` | KOSPI, HML, SMB 지수와 RF(%) |
-| `factor_model_index_0826.csv` | MOM 팩터 지수 |
-| `코스피최근.csv` | KOSPI 종가지수 (~2026-09) |
-| `20일평균거래대금.csv` | 체결률 계산용 ADV20 |
-| `FICS27_산업분류_industry27.csv`, `FICS27_코드표.csv` | 섹터 분류 |
-
-일별 시가총액·거래대금·수정주가 CSV는 위쪽 2행이 메타정보(아이템명 등)인 DataGuide 내보내기 형식입니다.
+`universe_codes.csv`는 종목코드(`code6`)와 종목명(`name`) 대응표이고, R&D는 v1과 같은 `rnd_merged.parquet`(DART 사업보고서 연구개발비)를 씁니다.

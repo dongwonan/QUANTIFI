@@ -1,16 +1,16 @@
 # research
 
-전략을 확정하기까지의 분석·검증 스크립트입니다. **이 폴더 안에서** 실행합니다. 스크립트가 `exec(open("loader2.py").read())`처럼 서로를 이어서 불러오기 때문입니다.
+v1 재현 검증과 v2 규칙을 정한 분석 스크립트입니다. 팀 프로젝트 폴더 구조(`data/README.md`)에서 실행했던 그대로 보관했고, 경로만 `QUANTIFI_ROOT` 환경변수로 바꿨습니다.
 
-| 파일 | 내용 |
-|---|---|
-| `loader2.py` | 공통 데이터 적재 (모든 스크립트의 출발점) |
-| `fixsel.py` | 숏 선택 버그(`Index.difference()` 가나다순 정렬) 수정 전후 비교, 수정 엔진 정의 |
-| `j11chk.py`, `shape.py` | 모멘텀 창(12-1 vs 11-2) 비교, seed 0~2 |
-| `startdt.py`, `ten.py` | 시작 시점 민감도, 10년 롤링 구간 |
-| `sizecrit.py`, `decomp.py` | "시가총액 전략 아닌가" 반박 검증, 월간 갱신 효과 분해 |
-| `FINAL.py` | 최종 사양 성과, 팩터 회귀 |
-| `deliver.py` → `files.py`, `md.py` | 결과 엑셀·CSV·히트맵(`results/`)과 요약 문서(`docs/`) 생성 |
-| `plot_nav.py` | README용 누적 NAV vs KOSPI 그래프 |
-| `사전등록_*.txt` | 결과를 보기 **전에** 작성한 검증 계획 (과적합 방지) |
-| `기록_모멘텀창_변경.txt` | 모멘텀 창 변경이 사후 선택이었음을 밝힌 의사결정 기록 |
+| 파일 | 내용 | 결과 |
+|---|---|---|
+| `rdme_original_age_control.py` | v1에서 R&D 공시 경과기간별 포지션 수와 수익 기여, 오래된 포지션 제거 효과 | `results/figures/v1_stale_rnd_nav.png` |
+| `rdme_top30_recent_calendar.py` | 시총 상위 30% + 최근 공시 제한 (군집 전 필터) | |
+| `rdme_multiyear_clean_backtest.py` | R&D 정제 변형 (25% 검증 제거, 단위 튐 검증, 12개월 제한) | `results/figures/rnd_cleaning_variants.png` |
+| `ext_loader.py` | 패키지 → DataGuide → KRX 데이터 연결 (2026-11까지) | |
+| `select_only.py` | 군집은 그대로, 선정 단계에만 공시 제한 (12·13·15·18개월, 법정 기한 규칙) | `results/figures/select_only_fresh.png`, `disclosure_rule_sensitivity.png` |
+| `gen_labels.py` | 노이즈 시드별 Louvain 군집 라벨 생성 | |
+| `consensus.py` | 20회 공동배정으로 합의 군집 생성 (A: 시드 1~20, B: 21~40) | |
+| `cluster_variants.py` | 군집 대안 7개 비교 (Louvain 1회, 군집 없음, WICS, FICS, 합의, 앙상블 비중 평균, 앙상블 30종목) | `results/figures/cluster_alternatives.png` |
+
+실행 순서(군집 대안): `gen_labels.py` → `consensus.py` → `cluster_variants.py`.
