@@ -1,8 +1,0 @@
-*.env
-.env*
-*.pkl
-*.parquet
-is_input/
-oos_input/
-__pycache__/
-.DS_Store
