@@ -41,7 +41,7 @@ QUANTIFI/
         ├── README.md · calendar_event.ipynb · 투자제안서.pptx   # 통합 계좌
         ├── pre-earnings/     README.md · pre_earnings.ipynb
         ├── joint-exercise/   README.md · joint_exercise.ipynb
-        └── ces/              README.md · ces.ipynb · 운용보고서(2026년 12월)
+        └── ces/              README.md · ces.ipynb · 결과 보고서(CES 2027)
 ```
 
 원천 데이터(DataGuide, KRX, DART)는 라이선스 때문에 포함하지 않았습니다. 데이터 목록과 출처는 각 README에 있습니다.
