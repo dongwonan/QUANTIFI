@@ -24,7 +24,7 @@ QUANTIFI 퀀트 학회에서 진행한 국내 주식 퀀트 전략 연구입니�
 | IS 2010-01 ~ 2022-12 | 15.72% | 1.14 | −20.04% |
 | OOS 2023-01 ~ 2026-11-20 | 14.98% | 0.75 | −20.37% |
 
-Sharpe는 CD91 금리를 뺀 기준입니다.
+Sharpe는 CD91 금리를 뺀 기준입니다. 구성 전략(실적 기대, 연합훈련 방산)과 보류한 CES 전략은 각각 하위 폴더에 따로 있습니다.
 
 ## 구조
 
@@ -38,7 +38,10 @@ QUANTIFI/
 │   └── 운용보고서/
 └── personal-project/
     └── calendar-event/
-        └── README.md · calendar_event.ipynb · 투자제안서.pptx
+        ├── README.md · calendar_event.ipynb · 투자제안서.pptx   # 통합 계좌
+        ├── pre-earnings/     README.md · pre_earnings.ipynb
+        ├── joint-exercise/   README.md · joint_exercise.ipynb
+        └── ces/              README.md · ces.ipynb             # IS 보류, OOS 참고
 ```
 
 원천 데이터(DataGuide, KRX, DART)는 라이선스 때문에 포함하지 않았습니다. 데이터 목록과 출처는 각 README에 있습니다.
